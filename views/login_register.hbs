@@ -1,0 +1,132 @@
+{{! file: views/login_register.hbs }}
+<div class="page-header">
+  <h1>{{pageName}}</h1>
+</div>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 auth-container">
+      <ul class="nav nav-tabs mb-4" id="authTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="login-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#loginForm"
+            type="button"
+            role="tab"
+            aria-controls="loginForm"
+            aria-selected="true"
+          >ĐĂNG NHẬP</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="register-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#registerForm"
+            type="button"
+            role="tab"
+            aria-controls="registerForm"
+            aria-selected="false"
+          >ĐĂNG KÝ</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div
+          class="tab-pane fade show active"
+          id="loginForm"
+          role="tabpanel"
+          aria-labelledby="login-tab"
+        >
+          <form id="login" action="/api/auth/login" method="POST">
+            <div class="mb-3">
+              <label for="loginUsername" class="form-label">Tên đăng nhập hoặc
+                Email</label>
+              <input
+                type="text"
+                class="form-control p-3"
+                id="loginUsername"
+                placeholder="Tên đăng nhập"
+                required
+              />
+            </div>
+            <div class="mb-4">
+              <label for="loginPassword" class="form-label">Mật khẩu</label>
+              <input
+                type="password"
+                class="form-control p-3"
+                id="loginPassword"
+                placeholder="Mật khẩu"
+                required
+              />
+            </div>
+            <div class="alert alert-danger hidden" id="loginError"></div>
+            <button
+              type="submit"
+              class="btn btn-danger w-100 py-2 rounded-pill"
+            >ĐĂNG NHẬP</button>
+          </form>
+        </div>
+
+        <div
+          class="tab-pane fade"
+          id="registerForm"
+          role="tabpanel"
+          aria-labelledby="register-tab"
+        >
+          <form id="register" action="/api/auth/register" method="POST">
+            <div class="mb-3">
+              <label for="regUsername" class="form-label">Tên đăng nhập</label>
+              <input
+                type="text"
+                class="form-control p-3"
+                id="regUsername"
+                placeholder="Tên đăng nhập"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="regEmail" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control p-3"
+                id="regEmail"
+                placeholder="Email"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="regPassword" class="form-label">Mật khẩu</label>
+              <input
+                type="password"
+                class="form-control p-3"
+                id="regPassword"
+                placeholder="Mật khẩu (ít nhất 6 ký tự)"
+                required
+                minlength="6"
+              />
+            </div>
+            <div class="mb-4">
+              <label for="regConfirmPassword" class="form-label">Xác nhận Mật
+                khẩu</label>
+              <input
+                type="password"
+                class="form-control p-3"
+                id="regConfirmPassword"
+                placeholder="Xác nhận Mật khẩu"
+                required
+              />
+            </div>
+            <div class="alert alert-danger hidden" id="registerError"></div>
+            <button
+              type="submit"
+              class="btn btn-success w-100 py-2 rounded-pill"
+            >ĐĂNG KÝ</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
