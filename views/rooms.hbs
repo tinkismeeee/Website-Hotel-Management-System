@@ -1,0 +1,81 @@
+<div class="page-header">
+  <h1>{{pageName}}</h1>
+</div>
+
+<style>
+  .disabled-room {
+    cursor: not-allowed !important;
+    opacity: 0.6;                 
+    pointer-events: none;           
+  }
+</style>
+
+<div class="container my-5">
+    <div class="row" id="roomsContainer">
+    <!-- Card rooms sẽ được load bằng fetch -->
+  </div>
+</div>
+
+<script>
+  async function loadRooms() {
+    const container = document.getElementById("roomsContainer");
+
+    try {
+      const res = await fetch("http://217.216.72.223:3000/api/rooms");
+      const rooms = await res.json();
+
+      container.innerHTML = ""; // clear content
+
+      rooms.forEach(room => {
+        const isDisabled = room.status !== "available"; // kiểm tra trạng thái
+
+        const card = `
+          <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm ${isDisabled ? "disabled-room" : ""}">
+
+              <!-- Ảnh -->
+              <img
+                src="https://images.unsplash.com/photo-1611892440504-42a792e24d32"
+                class="card-img-top"
+                height="250"
+                style="object-fit:cover"
+              />
+
+              <div class="card-body text-center">
+                <h4>Room ${room.room_number} — ${room.room_type_name}</h4>
+
+                <p class="text-muted">${room.description}</p>
+
+                <p><strong>Price:</strong> ${room.price_per_night} VND</p>
+                <p><strong>Max Guests:</strong> ${room.max_guests}</p>
+
+                <span class="badge bg-${getStatusColor(room.status)}">
+                  ${room.status}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML("beforeend", card);
+      });
+    } catch (err) {
+      container.innerHTML = `
+        <p class="text-danger text-center">Không thể tải danh sách phòng!</p>
+      `;
+      console.error(err);
+    }
+  }
+
+  // Hàm đổi màu badge theo trạng thái phòng
+  function getStatusColor(status) {
+    switch (status) {
+      case "available": return "success";
+      case "booked": return "danger";
+      case "cleanup": return "warning";
+      case "maintenance": return "secondary";
+      default: return "dark";
+    }
+  }
+
+  loadRooms();
+</script>
